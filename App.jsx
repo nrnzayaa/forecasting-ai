@@ -821,7 +821,6 @@ export default function App() {
           )}
         </main>
       </div>
-
       {/* Cmd+K Slide-Over Gemini Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/50">
