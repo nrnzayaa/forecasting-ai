@@ -817,9 +817,11 @@ export default function App() {
                   <Send className="w-3.5 h-3.5" />
                 </button>
               </form>
+              </div>
             </div>
           )}
         </main>
+
       </div>
       {/* Cmd+K Slide-Over Gemini Drawer */}
       {drawerOpen && (
