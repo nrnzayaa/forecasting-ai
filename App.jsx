@@ -762,6 +762,45 @@ export default function App() {
                 </div>
               )}
 
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-[#7a7a82] absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Filter by date or segment..."
+                  className="w-full sm:w-72 bg-[#161618] border border-[#242428] rounded-md pl-8 pr-3 py-1.5 text-[13px] focus:outline-none focus:border-[#3f3f46]"
+                />
+              </div>
+
+              <div className="border border-[#242428] rounded-lg bg-[#161618] overflow-x-auto">
+                <table className="w-full text-[13px] text-left">
+                  <thead className="border-b border-[#242428] text-[#9e9ea5] text-[12px]">
+                    <tr>
+                      <th className="py-2.5 px-4 font-medium">Date</th>
+                      <th className="py-2.5 px-4 font-medium">Segment</th>
+                      <th className="py-2.5 px-4 font-medium text-right">Sales</th>
+                      <th className="py-2.5 px-4 font-medium text-right">Forecast</th>
+                      <th className="py-2.5 px-4 font-medium text-right">Promo</th>
+                      <th className="py-2.5 px-4 font-medium text-center">Holiday</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#242428] tabular-nums">
+                    {explorerRows.map((r, i) => (
+                      <tr key={i} className="hover:bg-[#1c1c1f]">
+                        <td className="py-2 px-4">{r.date}</td>
+                        <td className="py-2 px-4 text-[#9e9ea5]">{r.segment}</td>
+                        <td className="py-2 px-4 text-right">{fmtCurrency(r.sales)}</td>
+                        <td className="py-2 px-4 text-right">{fmtCurrency(r.forecast)}</td>
+                        <td className="py-2 px-4 text-right">{r.promo}%</td>
+                        <td className="py-2 px-4 text-center">{r.holiday ? 'Yes' : '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
 
           {/* GEMINI ASSISTANT VIEW */}
           {activeView === 'assistant' && (
@@ -817,12 +856,11 @@ export default function App() {
                   <Send className="w-3.5 h-3.5" />
                 </button>
               </form>
-</div>
             </div>
           )}
         </main>
-
       </div>
+
       {/* Cmd+K Slide-Over Gemini Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/50">
